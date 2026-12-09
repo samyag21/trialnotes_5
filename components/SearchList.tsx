@@ -6,21 +6,31 @@ import { Trail } from "@/lib/trails";
 export default function SearchList({ trails }: { trails: Trail[] }) {
   const [query, setQuery] = useState("");
 
-  // TODO (Task 2): keep only the trails whose name includes the typed text (ignore upper and lower case).
-  const visible = trails;
+  const visible = trails.filter((trail) =>
+    trail.name.toLowerCase().includes(query.toLowerCase())
+  );
 
   return (
     <div>
       <input
+        type="text"
         className="search"
         placeholder="Search by trail name"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
       />
-      {/* TODO (Task 2): connect the input to the query state, and show No trails found when nothing matches. */}
-      <div className="grid">
-        {visible.map((t) => (
-          <TrailCard key={t.slug} trail={t} />
-        ))}
-      </div>
+      
+      {/* This is where the replacement happens */}
+      {visible.length === 0 ? (
+        <p className="empty">No trails found</p>
+      ) : (
+        <div className="grid">
+          {visible.map((t) => (
+            <TrailCard key={t.slug} trail={t} />
+          ))}
+        </div>
+      )}
+      
     </div>
   );
 }
